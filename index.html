@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03040b">
+  <meta name="description" content="A private birthday universe, made with care.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:title" content="A Universe just for You">
+  <meta property="og:description" content="A private birthday universe, made with care.">
+  <meta property="og:type" content="website">
+  <title>A Universe just for You</title>
+  <link rel="preload" href="styles.css" as="style">
+  <link rel="stylesheet" href="styles.css?v=20261209-final4">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><canvas id="starfield"></canvas><div class="nebula nebula-one"></div><div class="nebula nebula-two"></div><div class="grain"></div></div>
+  <svg class="svg-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <filter id="planet-grain" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="8"/><feColorMatrix values=".4 0 0 0 .15 .4 0 0 0 .14 .5 0 0 0 .2 0 0 0 .22 0"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </svg>
+
+  <header class="topbar" id="topbar" hidden>
+    <button class="wordmark" id="homeButton" aria-label="Return to the universe map"><span class="wordmark-star">✦</span><span>A Universe just for You</span></button>
+    <nav class="journey-progress" id="journeyProgress" aria-label="Journey progress"></nav>
+    <button class="sound-toggle" id="soundToggle" aria-label="Mute music" title="Music">♫ <span id="soundState">Mute</span></button>
+  </header>
+
+  <main id="app" class="app" tabindex="-1" aria-live="polite"></main>
+
+  <aside class="travellers" id="travellers" hidden aria-label="Our journey together">
+    <div class="traveller-pair" id="travellerPair">
+      <div class="traveller boy-traveller"><span class="traveller-art">✦</span></div>
+      <div class="traveller girl-traveller"><span class="traveller-art">✧</span></div>
+    </div>
+    <div class="traveller-bubble" id="travellerBubble">Ready, my favorite person?</div>
+  </aside>
+
+  <aside class="music-dock" id="musicDock" hidden aria-label="Our music player">
+    <div class="dock-art" id="dockArt" aria-label="Current track number"><span>1</span></div>
+      <div class="dock-copy"><span class="eyebrow">NOW PLAYING</span><strong id="dockTitle">Choose a song</strong><span id="dockArtist">A little soundtrack for us</span><span class="dock-featured" id="dockFeatured" hidden>Our First Song</span></div>
+    <div class="dock-controls">
+      <button class="dock-control" id="previousTrack" aria-label="Previous song">◀</button>
+      <button class="dock-control dock-play" id="playToggle" aria-label="Play song">▶</button>
+      <button class="dock-control" id="nextTrack" aria-label="Next song">▶|</button>
+    </div>
+    <button class="dock-open" id="openMusicPlanet" type="button" aria-label="Browse songs in Music by Yours Truly"><span>Songs</span><strong aria-hidden="true">↗</strong></button>
+    <div class="dock-timeline"><span id="audioCurrent">0:00</span><input id="audioSeek" type="range" min="0" max="1000" value="0" aria-label="Song progress"><span id="audioDuration">0:00</span></div>
+  </aside>
+
+  <audio id="persistentAudio" preload="none" playsinline></audio>
+  <audio id="voiceAudio" preload="none" playsinline></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="content.js?v=20261209-final3"></script>
+  <script src="app.js?v=20261209-final3"></script>
+</body>
+</html>
